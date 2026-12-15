@@ -8,5 +8,4 @@ def initialize_detector():
 
 def detect_objects(model, photo):
     """Return raw predictions for this decoded RGB photo."""
-    # TODO 2: Use the model's predict method with this photo.
-    raise NotImplementedError("TODO 2 · Inspect the photo in detector.py")
+    return model.predict(photo)
