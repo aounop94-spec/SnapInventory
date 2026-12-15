@@ -12,8 +12,10 @@ def count_labels(predictions):
         label = p["label"]
         counts[label] = counts.get(label, 0) + 1
     return counts
-
 def inventory_csv(counts):
-    """Return CSV text with a category,count header, even for an empty inventory."""
-    # TODO 5: Use the csv module and an in-memory text stream.
-    raise NotImplementedError("TODO 5 · Export the inventory in inventory.py")
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["category", "count"])
+    for category, count in counts.items():
+        writer.writerow([category, count])
+    return output.getvalue()
