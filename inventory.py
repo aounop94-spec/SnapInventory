@@ -17,10 +17,6 @@ def count_labels(predictions):
             counts[label] = 1
     return counts
 def inventory_csv(counts):
-    """Format category counts as CSV text with a category,count header."""
-    output = io.StringIO()
-    writer = csv.writer(output)
-    writer.writerow(["category", "count"])
     for category, count in counts.items():
         writer.writerow([category, count])
-    return output.getvalue()
+    return output.getvalue()python -m unittest tests.test_lab.TestTodo5 -v
