@@ -4,10 +4,7 @@ import io
 
 
 def filter_predictions(predictions, threshold):
-    """Return a new list keeping scores at or above the threshold, in order."""
-    # TODO 3: Decide which predictions the volunteer should see.
-    raise NotImplementedError("TODO 3 · Filter the predictions in inventory.py")
-
+    return [p for p in predictions if p["confidence"] >= threshold]
 
 def count_labels(predictions):
     """Return one dictionary entry per label, with its number of detections."""
