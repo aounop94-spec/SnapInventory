@@ -11,7 +11,10 @@ def count_labels(predictions):
     counts = {}
     for item in predictions:
         label = item["label"]
-        counts[label] = counts.get(label, 0) + 1
+        if label in counts:
+            counts[label] += 1
+        else:
+            counts[label] = 1
     return counts
 def inventory_csv(counts):
     """Format category counts as CSV text with a category,count header."""
