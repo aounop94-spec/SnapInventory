@@ -7,10 +7,11 @@ def filter_predictions(predictions, threshold):
     return [p for p in predictions if p["confidence"] >= threshold]
 
 def count_labels(predictions):
-    """Return one dictionary entry per label, with its number of detections."""
-    # TODO 4: Count the objects in the list you received.
-    raise NotImplementedError("TODO 4 · Count each category in inventory.py")
-
+    counts = {}
+    for p in predictions:
+        label = p["label"]
+        counts[label] = counts.get(label, 0) + 1
+    return counts
 
 def inventory_csv(counts):
     """Return CSV text with a category,count header, even for an empty inventory."""
